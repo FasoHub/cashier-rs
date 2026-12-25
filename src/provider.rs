@@ -1,9 +1,7 @@
 //! Extensible `BillingProvider` trait and deterministic `MockProvider`.
 
 use crate::error::CashierError;
-use crate::model::{
-    Billable, BillingPortalSession, CheckoutSession, Invoice, SubscriptionStatus,
-};
+use crate::model::{Billable, BillingPortalSession, CheckoutSession, Invoice, SubscriptionStatus};
 use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime};
@@ -260,11 +258,7 @@ impl BillingProvider for MockProvider {
             .state
             .lock()
             .map_err(|_| CashierError::Provider("mock provider lock poisoned".to_string()))?;
-        Ok(guard
-            .invoices
-            .get(customer_id)
-            .cloned()
-            .unwrap_or_default())
+        Ok(guard.invoices.get(customer_id).cloned().unwrap_or_default())
     }
 
     fn create_checkout_session(

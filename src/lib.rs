@@ -24,8 +24,7 @@ pub use model::{
     SubscriptionItem, SubscriptionStatus, DEFAULT_SUBSCRIPTION_TYPE,
 };
 pub use provider::{
-    BillingProvider, CheckoutRequest, CreateSubscriptionRequest, MockProvider,
-    ProviderSubscription,
+    BillingProvider, CheckoutRequest, CreateSubscriptionRequest, MockProvider, ProviderSubscription,
 };
 pub use store::{BillingStore, MemoryStore};
 pub use webhook::{
