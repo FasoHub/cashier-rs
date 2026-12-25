@@ -1,0 +1,15 @@
+[package]
+name = "fasohub-cashier"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Subscription billing, invoices, and payment webhooks ported from laravel/cashier for Laravel Rust."
+repository = "https://github.com/FasoHub/cashier-rs"
+homepage = "https://github.com/FasoHub/ecosystem"
+keywords = ["laravel", "cashier", "billing", "subscriptions", "fasohub"]
+categories = ["web-programming"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
