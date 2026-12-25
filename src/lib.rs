@@ -1,4 +1,37 @@
 //! FasoHub Laravel Rust port of `laravel/cashier`.
+//!
+//! Provides subscription lifecycle management, integer-only money amounts (minor currency units),
+//! Stripe-compatible HMAC-SHA256 webhook verification with replay protection and idempotency,
+//! extensible `BillingProvider` and `BillingStore` traits, and reversible SQL migrations for
+//! PostgreSQL, MySQL, and SQLite.
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
+pub mod error;
+pub mod manager;
+pub mod migrations;
+pub mod model;
+pub mod provider;
+pub mod store;
+pub mod webhook;
+
+pub use error::CashierError;
+pub use manager::{CashierManager, ManagerConfig, SubscribeOptions, WebhookOutcome};
+pub use migrations::{migration_down, migration_up, SqlDialect};
+pub use model::{
+    Billable, BillingPortalSession, CheckoutSession, Invoice, Money, Subscription,
+    SubscriptionItem, SubscriptionStatus, DEFAULT_SUBSCRIPTION_TYPE,
+};
+pub use provider::{
+    BillingProvider, CheckoutRequest, CreateSubscriptionRequest, MockProvider,
+    ProviderSubscription,
+};
+pub use store::{BillingStore, MemoryStore};
+pub use webhook::{
+    compute_webhook_signature, construct_webhook_event, verify_webhook_signature, WebhookEvent,
+    DEFAULT_WEBHOOK_TOLERANCE,
+};
 
 /// Current crate version.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
